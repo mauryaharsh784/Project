@@ -29,7 +29,13 @@ export function verifyRefresh(token: string): RefreshClaims | null {
   try { return jwt.verify(token, env.JWT_REFRESH_SECRET, { issuer: "cyantra", audience: "refresh" }) as RefreshClaims; } catch { return null; }
 }
 
-const base = (): CookieOptions => ({ httpOnly: true, secure: isProd, sameSite: "lax", ...(env.COOKIE_DOMAIN ? { domain: env.COOKIE_DOMAIN } : {}) });
+
+const base = (): CookieOptions => ({
+  httpOnly: true,
+  secure: isProd,
+  sameSite: isProd ? "none" : "lax",
+  ...(env.COOKIE_DOMAIN ? { domain: env.COOKIE_DOMAIN } : {}),
+});
 
 export function setAuthCookies(res: Response, user: { id: string; role: "customer" | "admin"; tokenVersion: number }) {
   res.cookie(ACCESS_COOKIE, signAccess({ sub: user.id, role: user.role }), { ...base(), path: "/", maxAge: ACCESS_TTL_S * 1000 });
