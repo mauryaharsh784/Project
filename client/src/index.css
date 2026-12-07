@@ -1,0 +1,35 @@
+@import "@fontsource-variable/sora";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  body {
+    @apply bg-abyss font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(1100px 600px at 85% -10%, rgba(47,107,255,.22), transparent 60%),
+      radial-gradient(900px 500px at -10% 25%, rgba(34,211,238,.10), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-ink; }
+  ::selection { background: rgba(34,211,238,.35); }
+  :focus-visible { @apply outline-none ring-2 ring-cyan-glow ring-offset-2 ring-offset-abyss rounded-md; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+}
+
+@layer components {
+  .glass { @apply rounded-2xl border border-white/10 bg-white/[0.04] shadow-glass backdrop-blur-xl; }
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .section { @apply py-16 sm:py-24; }
+  .prose-legal h2 { @apply mt-10 text-xl font-semibold; }
+  .prose-legal p, .prose-legal li { @apply mt-3 leading-relaxed text-ink-muted; }
+  .prose-legal ul { @apply list-disc pl-6; }
+  .prose-legal a { @apply text-cyan-glow underline underline-offset-4; }
+}

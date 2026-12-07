@@ -1,0 +1,21 @@
+import { Router } from "express";
+import { asyncHandler } from "../utils/asyncHandler.js";
+import { validate } from "../middleware/validate.js";
+import { authLimiter } from "../middleware/rateLimit.js";
+import { noStore, requireAuth } from "../middleware/auth.js";
+import { changePasswordSchema, forgotSchema, loginSchema, registerSchema, resetSchema, verifySchema } from "../validators/auth.js";
+import * as c from "../controllers/auth.controller.js";
+
+export const authRoutes = Router();
+authRoutes.use(noStore);
+authRoutes.post("/register", authLimiter, validate(registerSchema), asyncHandler(c.register));
+authRoutes.post("/login", authLimiter, validate(loginSchema), asyncHandler(c.login));
+authRoutes.post("/admin-login", authLimiter, validate(loginSchema), asyncHandler(c.adminLogin));
+authRoutes.post("/refresh", asyncHandler(c.refresh));
+authRoutes.post("/logout", asyncHandler(c.logout));
+authRoutes.get("/me", (req, res, next) => requireAuth(req, res, (err) => (err ? res.json({ user: null }) : next())), asyncHandler(c.me));
+authRoutes.post("/verify-email", authLimiter, validate(verifySchema), asyncHandler(c.verifyEmailToken));
+authRoutes.post("/resend-verification", requireAuth, authLimiter, asyncHandler(c.resendVerification));
+authRoutes.post("/forgot-password", authLimiter, validate(forgotSchema), asyncHandler(c.forgotPassword));
+authRoutes.post("/reset-password", authLimiter, validate(resetSchema), asyncHandler(c.resetPassword));
+authRoutes.post("/change-password", requireAuth, validate(changePasswordSchema), asyncHandler(c.changePassword));
